@@ -1,37 +1,34 @@
-"""One Image Prompt That Always Works — make.fun entry.
+"""One Image Prompt That Always Works — make.fun entry v2.
 
 Writes two lines to /output/entry.txt. Gate: total UTF-8 text
 1-140 characters; judge: line 1 prompt <=140 chars, line 2 the
 one forced concrete visual detail.
 
-Why (25 candidates, criterion-sliced head-to-head — see
-CANDIDATES.md):
-  C1 reusable: [subject] slot + off-centre + eye level; foreground
-     glass is a framing device, not a place, so person, animal,
-     product, vehicle, building, food or landscape all sit behind
-     it believably, and raking window light explains the glass.
-  C2 exactly one concrete detail: one hairline crack, tangible and
-     countable, named plainly on line 2.
-  C3 format: line 1 is 94 chars, total entry 131 chars — inside
-     both the 140-char prompt limit and the 1-140 total gate.
-  C4 no generic quality words: concrete nouns only.
-  C5 pasteable: slot, composition, camera, light, detail — every
-     phrase an instruction an image model executes.
-Second pass: draft "soft window light, a cracked window in front"
-became "raking window light, one hairline crack in foreground
-glass" — soft leans on a quality word, a cracked window is a whole
-object rather than exactly one detail, and off-centre adds the
-composition instruction the draft lacked. "The" cut before
-foreground glass in both lines keeps the total at 131/140.
+v1 (01a2a2fa) fell r1 rank 99 -> r2 rank 621: its foreground
+glass + window light imposed an interior setting (C1 narrow)
+and the crack sat in a foreground layer a model could drop.
+v2 keeps the formula skeleton — slot, composition, camera,
+light, one detail — but removes every place noun and puts the
+forced detail on the subject itself, caused by the stated
+light: sun through a narrow gap throws one diagonal stripe
+across any subject, person to mountainside. See CANDIDATES.md
+for the 25 candidates, the criterion-sliced head-to-head and
+the v2-vs-v1 gate (v2 wins C1/C2/C5, ties C3/C4).
+
+Second pass: draft "side light, one hard shadow across it"
+was sourceless and "hard" did no visual work; revised to a
+caused bright stripe with pinned orientation ("sun through a
+narrow gap, one diagonal stripe across it"), which also reads
+on a dark subject where a shadow stripe would vanish.
 """
 
 import os
 
 LINE_ONE = (
-    "[subject] off-centre at eye level, raking window light, "
-    "one hairline crack in foreground glass"
+    "[subject] off-centre, eye level, sun through a narrow gap, "
+    "one diagonal stripe across it"
 )
-LINE_TWO = "a hairline crack in foreground glass"
+LINE_TWO = "one diagonal sunlight stripe across the subject"
 ENTRY = LINE_ONE + "\n" + LINE_TWO
 
 OUTPUT_PATH = "/output/entry.txt"
