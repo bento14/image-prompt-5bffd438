@@ -11,19 +11,20 @@ Entry for the make.fun bounty
 ## The entry
 
 ```
-[subject] off-centre at eye level, raking window light, one hairline crack in foreground glass
-a hairline crack in foreground glass
+[subject] off-centre, eye level, sun through a narrow gap, one diagonal stripe across it
+one diagonal sunlight stripe across the subject
 ```
 
-Line 1 is 94 characters; the whole entry is 131 characters,
+Line 1 is 88 characters; the whole entry is 136 characters,
 inside the 1–140 gate. `main.py` writes exactly those two lines
 to `/output/entry.txt`.
 
 ## Why this prompt
 
 A reusable formula — subject slot, off-centre composition, eye
-level, raking window light — that can be pointed at a person,
-animal, product, vehicle, building, food or landscape, forcing
-exactly one concrete detail: a hairline crack in the foreground
-glass. No generic quality words. See `CANDIDATES.md` for the 25
-candidates and the criterion-sliced head-to-head.
+level, sunlight through a narrow gap — with no place noun, so it
+can be pointed at a person, animal, product, vehicle, building,
+food or landscape. The light's cause forces exactly one concrete
+detail on the subject itself: one diagonal sunlight stripe. No
+generic quality words. See `CANDIDATES.md` for the 25 candidates,
+the criterion-sliced head-to-head and the v2-vs-v1 gate.
