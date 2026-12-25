@@ -34,12 +34,22 @@ ENTRY = LINE_ONE + "\n" + LINE_TWO
 OUTPUT_PATH = "/output/entry.txt"
 
 
+GENERIC_QUALITY_WORDS = ("stunning", "beautiful", "realistic", "8k")
+
+
 def check_gate(entry: str) -> None:
     assert 1 <= len(entry) <= 140, len(entry)
     lines = entry.split("\n")
     assert len(lines) == 2, lines
     assert 1 <= len(lines[0]) <= 140, len(lines[0])
     assert all(line.strip() and line == line.strip() for line in lines)
+    # Judge C4: no generic quality words anywhere in the entry.
+    lowered = entry.lower()
+    assert not any(word in lowered for word in GENERIC_QUALITY_WORDS)
+    # Judge C2: the forced detail named on line 2 must be the one
+    # the prompt itself forces on line 1 (diagonal stripe).
+    assert "diagonal stripe" in lines[0]
+    assert "diagonal" in lines[1] and "stripe" in lines[1]
 
 
 def main() -> None:
